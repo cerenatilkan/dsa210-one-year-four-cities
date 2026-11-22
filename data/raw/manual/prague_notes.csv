@@ -1,0 +1,16 @@
+date,amount_czk,item,category_hint
+2026-03-13,140,day ticket,transport_local
+2026-03-13,170,chimney cake,food_drink
+2026-03-13,54,lidl,groceries
+2026-03-14,20,lidl,groceries
+2026-03-14,115,iced latte,food_drink
+2026-03-14,190,chimney cake,food_drink
+2026-03-14,224,baguette meal,food_drink
+2026-03-14,140,day ticket,transport_local
+2026-03-15,43,lidl,groceries
+2026-03-15,260,museum,entertainment_culture
+2026-03-15,20,souvenir,shopping_clothes_beauty
+2026-03-15,265,meal,food_drink
+2026-03-15,90,dessert,food_drink
+2026-03-15,95,market,groceries
+2026-03-15,20,public toilet,public_services
