@@ -1,0 +1,10 @@
+model,cv_accuracy,task
+baseline (majority),0.437,A1 city from activity (4 cities)
+decision tree (depth 3),0.646,A1 city from activity (4 cities)
+"k-NN (k=7, scaled)",0.613,A1 city from activity (4 cities)
+baseline (majority),0.541,A2 city from activity + spending (3 cities)
+decision tree (depth 3),0.701,A2 city from activity + spending (3 cities)
+"k-NN (k=7, scaled)",0.677,A2 city from activity + spending (3 cities)
+baseline (majority),0.674,B category of a purchase
+decision tree (depth 4),0.67,B category of a purchase
+"k-NN (k=15, scaled)",0.69,B category of a purchase
