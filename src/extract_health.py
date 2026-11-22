@@ -1,6 +1,6 @@
 """Apple Health export.xml -> daily steps / distance / flights CSV.
 
-Usage: python src/extract_health.py "path/to/dışa aktarılan.xml"
+Usage: python src/extract_health.py "path/to/export.xml"
 
 Apple Health writes every timestamp with the phone's *current* UTC offset
 at export time (+0300 here), so we first convert to UTC; the daily

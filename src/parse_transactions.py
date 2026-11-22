@@ -77,7 +77,7 @@ def parse_teb(path, currency, source):
             ttype = "top_up"; merchant = "deposit (family)" if desc != "Hesaba para yatırma" else "deposit"
         elif re.match(r"^\d\d:\d\d:\d\d \d{6}\*", desc):  # reversal-like row with no date
             ttype = "refund"
-        # For card rows the value date (valör) is usually the real purchase day
+        # For card rows the value date ("valör") is usually the real purchase day
         # and the posting date can lag a few days (offline / batch settlement).
         date = min(posted, valor) if ttype in ("card", "fee") else posted
         out.append(dict(source=source, date=date.date(), time=time,
