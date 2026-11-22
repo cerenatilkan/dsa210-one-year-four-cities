@@ -1,0 +1,13 @@
+# Raw bank / Wise exports contain IBANs, full names and card digits -> never commit
+data/raw/*.xls
+data/raw/wise/
+data/raw/*statement*
+# intermediate table still has unmasked transfer descriptions
+data/interim/
+# Apple Health full export (huge, personal)
+*.xml
+*.zip
+__pycache__/
+.DS_Store
+.ipynb_checkpoints/
+data/raw/owner_name.txt
