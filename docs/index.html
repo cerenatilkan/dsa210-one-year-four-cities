@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One person, four cities, one year: how the city I lived in changed my steps and my spending.">
+<title>One Year, Four Cities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a single reading column; the year is drawn as a proportional strip, each city is a section with its own colour. */
+:root {
+  --bg: #f7f7f4; --surface: #ffffff; --fg: #15161a; --fg2: #55565c; --muted: #8b8c91; --line: #e3e3de;
+  --ist: #2a78d6; --leo: #eb6834; --sto: #1baf7a; --man: #eda100;
+  --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121316; --surface: #1b1c20; --fg: #eeeeea; --fg2: #b4b5ba; --muted: #85868c; --line: #2c2d33;
+  --ist: #3987e5; --leo: #d95926; --sto: #199e70; --man: #c98500; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121316; --surface: #1b1c20; --fg: #eeeeea; --fg2: #b4b5ba; --muted: #85868c; --line: #2c2d33;
+  --ist: #3987e5; --leo: #d95926; --sto: #199e70; --man: #c98500; color-scheme: dark }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+img { max-width: 100%; height: auto; }
+.wrap { max-width: 860px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.7rem; letter-spacing: -0.01em; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; max-width: 65ch; color: var(--fg2); }
+section { padding-block: 56px; border-top: 1px solid var(--line); display: grid; gap: 20px; }
+.eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+header { padding-block: 64px 40px; display: grid; gap: 18px; }
+.lede { font-size: 1.15rem; }
+/* proportional year strip */
+.year { display: grid; gap: 8px; }
+.strip { display: flex; height: 44px; border-radius: 8px; overflow: hidden; gap: 2px; background: var(--bg); }
+.strip div { min-width: 2px; }
+.strip .ist { background: var(--ist) } .strip .leo { background: var(--leo) } .strip .sto { background: var(--sto) } .strip .man { background: var(--man) }
+.months { display: flex; justify-content: space-between; font: 500 0.72rem var(--mono); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.9rem; color: var(--fg2); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c); vertical-align: 0; }
+
+/* stats row */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 4px; }
+.stat b { font: 600 1.7rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.stat small { color: var(--fg2); font-size: 0.85rem; }
+
+/* city cards */
+.cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.city { border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: grid; }
+.photo { aspect-ratio: 2 / 1; max-width: 100%; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, var(--surface)) 0 10px, color-mix(in srgb, var(--c) 12%, var(--surface)) 10px 20px); display: grid; place-items: center; font: 500 0.72rem var(--mono); color: var(--fg2); letter-spacing: 0.06em; }
+.city .body { padding: 14px 16px 16px; display: grid; gap: 4px; border-top: 4px solid var(--c); }
+.city .when { font: 500 0.75rem var(--mono); color: var(--muted); }
+.city .num { font: 600 1.4rem var(--display); font-variant-numeric: tabular-nums; }
+.city p { font-size: 0.9rem; }
+
+/* figures */
+figure { margin: 0; display: grid; gap: 10px; }
+figure img { border-radius: 10px; border: 1px solid var(--line); background: #fcfcfb; display: block; }
+figcaption { font-size: 0.92rem; color: var(--fg2); max-width: 65ch; }
+.limits { display: grid; gap: 10px; padding-left: 1.1em; margin: 0; color: var(--fg2); max-width: 65ch; }
+footer a { color: var(--fg2); }
+footer { padding-block: 40px 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">DSA210 term project · Oct 2025 – Nov 2026</span>
+    <h1>One year, four cities, one me</h1>
+    <p class="lede">In one year I lived in Istanbul, Leoben, Stockholm and Manisa. The person stayed the same; the city changed. I used my phone's step counter and my bank statements to ask one question: does the city I live in change how much I move and how I spend?</p>
+    <div class="year" aria-label="Where I lived, day by day">
+      <div class="strip">
+        <div class="ist" style="flex:108" title="Istanbul, 1 Oct – 16 Jan"></div>
+        <div class="man" style="flex:28" title="Manisa, 17 Jan – 13 Feb"></div>
+        <div class="ist" style="flex:3" title="Istanbul, 14–16 Feb"></div>
+        <div class="leo" style="flex:125" title="Leoben, 17 Feb – 21 Jun"></div>
+        <div class="man" style="flex:11" title="Manisa, 22 Jun – 2 Jul"></div>
+        <div class="sto" style="flex:65" title="Stockholm, 3 Jul – 5 Sep"></div>
+        <div class="man" style="flex:20" title="Manisa, 6–25 Sep"></div>
+        <div class="ist" style="flex:57" title="Istanbul, 26 Sep – 21 Nov"></div>
+      </div>
+      <div class="months"><span>Oct</span><span>Jan</span><span>Apr</span><span>Jul</span><span>Nov</span></div>
+      <div class="legend">
+        <span style="--c:var(--ist)">Istanbul</span><span style="--c:var(--leo)">Leoben, Austria</span>
+        <span style="--c:var(--sto)">Stockholm, Sweden</span><span style="--c:var(--man)">Manisa (family home)</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <span class="eyebrow">The data</span>
+    <h2>417 days, 1,600 transactions</h2>
+    <div class="stats">
+      <div class="stat"><b>417</b><small>days with steps from Apple Health</small></div>
+      <div class="stat"><b>1,600</b><small>bank and Wise transactions in 5 currencies</small></div>
+      <div class="stat"><b>33</b><small>trip days (Graz, Prague, Barcelona …) kept apart</small></div>
+      <div class="stat"><b>65%</b><small>of days a decision tree places in the right city (baseline 44%)</small></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 1</span>
+    <h2>The city changes how much I walk</h2>
+    <figure><img src="figures/01_steps_by_city.png" alt="Daily steps by city: Stockholm median 7,509, Leoben 5,834, Istanbul 5,790, Manisa 1,671">
+      <figcaption>Kruskal–Wallis p ≈ 4e-20. Istanbul and Leoben are not different; every other pair is. Controlling for temperature, rain and sunshine changes almost nothing, so this is the city, not the weather.</figcaption></figure>
+    <figure><img src="figures/02_steps_timeline.png" alt="Daily steps over the whole year, coloured by city">
+      <figcaption>Trip days (grey rings) are a different world: about 19,500 steps on average against 7,400 on normal days.</figcaption></figure>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 2</span>
+    <h2>Stairs give the city away</h2>
+    <figure><img src="figures/05_flights_by_city.png" alt="Median flights climbed per day: Istanbul 11, Stockholm 4, Leoben 2, Manisa 1">
+      <figcaption>Istanbul days mean a hilly campus. This one feature does most of the work when a model guesses the city from a single day.</figcaption></figure>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 3</span>
+    <h2>More walking, more spending</h2>
+    <figure><img src="figures/03_steps_vs_spending.png" alt="Steps against everyday spending in three cities">
+      <figcaption>Every extra 1,000 steps goes with about 9% more everyday spending (95% CI 6–13%). Trips add nothing on top of that: it is the walking, not the travelling.</figcaption></figure>
+    <figure><img src="figures/04_spending_mix.png" alt="Purchase size and time of day by city">
+      <figcaption>Chi-square tests: purchase size p = 3e-11, time of day p = 8e-5. Stockholm purchases are bigger; in Leoben spending stops when the shops close.</figcaption></figure>
+  </section>
+
+  <section>
+    <span class="eyebrow">The four cities</span>
+    <h2>Where the days happened</h2>
+    <div class="cities">
+      <div class="city" style="--c:var(--ist)"><div class="photo">PHOTO</div><div class="body"><span class="when">Oct–Jan · Sep–Nov</span><h3>Istanbul</h3><span class="num">5,790 steps</span><p>University days, 11 floors a day.</p></div></div>
+      <div class="city" style="--c:var(--leo)"><div class="photo">PHOTO</div><div class="body"><span class="when">Feb–Jun</span><h3>Leoben</h3><span class="num">5,834 steps</span><p>Small Austrian town, weekends away.</p></div></div>
+      <div class="city" style="--c:var(--sto)"><div class="photo">PHOTO</div><div class="body"><span class="when">Jul–Sep</span><h3>Stockholm</h3><span class="num">7,509 steps</span><p>Internship summer, the most active city.</p></div></div>
+      <div class="city" style="--c:var(--man)"><div class="photo">PHOTO</div><div class="body"><span class="when">Jan–Feb · Jun · Sep</span><h3>Manisa</h3><span class="num">1,671 steps</span><p>Family home. My family paid, I rested.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Honest limits</span>
+    <h2>What this data cannot tell</h2>
+    <ul class="limits">
+      <li>Cash and my father's card leave no trace; Prague was entered by hand from phone notes.</li>
+      <li>The Austrian bank export has no shop names, so Leoben purchases have no categories. A model that tried to guess them did no better than chance.</li>
+      <li>Each city is also a season. Weather control helps, but city and time of year cannot be fully separated.</li>
+      <li>Bigger purchases in Stockholm partly reflect Swedish prices, not more consumption.</li>
+    </ul>
+  </section>
+
+  <footer>DSA210 Fall 2026 term project · all data is my own · <a href="https://github.com/cerenatilkan/dsa210-one-year-four-cities">code and full report on GitHub</a></footer>
+</div>
+
+</body>
+</html>
