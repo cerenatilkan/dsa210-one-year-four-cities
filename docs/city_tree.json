@@ -1,0 +1,105 @@
+{
+ "model": "DecisionTreeClassifier(max_depth=3), features: distance_km, flights",
+ "n_days": 364,
+ "cv_accuracy": 0.648,
+ "baseline_accuracy": 0.437,
+ "km_per_step": 0.000654,
+ "classes": [
+  "Istanbul",
+  "Leoben",
+  "Manisa",
+  "Stockholm"
+ ],
+ "tree": {
+  "feature": "flights",
+  "threshold": 5.5,
+  "left": {
+   "feature": "distance_km",
+   "threshold": 1.285,
+   "left": {
+    "feature": "distance_km",
+    "threshold": 0.115,
+    "left": {
+     "days": {
+      "Istanbul": 1,
+      "Leoben": 0,
+      "Manisa": 0,
+      "Stockholm": 0
+     }
+    },
+    "right": {
+     "days": {
+      "Istanbul": 4,
+      "Leoben": 6,
+      "Manisa": 33,
+      "Stockholm": 0
+     }
+    }
+   },
+   "right": {
+    "feature": "flights",
+    "threshold": 3.5,
+    "left": {
+     "days": {
+      "Istanbul": 8,
+      "Leoben": 55,
+      "Manisa": 16,
+      "Stockholm": 22
+     }
+    },
+    "right": {
+     "days": {
+      "Istanbul": 15,
+      "Leoben": 15,
+      "Manisa": 6,
+      "Stockholm": 23
+     }
+    }
+   }
+  },
+  "right": {
+   "feature": "distance_km",
+   "threshold": 7.01,
+   "left": {
+    "feature": "flights",
+    "threshold": 10.5,
+    "left": {
+     "days": {
+      "Istanbul": 44,
+      "Leoben": 7,
+      "Manisa": 2,
+      "Stockholm": 6
+     }
+    },
+    "right": {
+     "days": {
+      "Istanbul": 83,
+      "Leoben": 0,
+      "Manisa": 0,
+      "Stockholm": 1
+     }
+    }
+   },
+   "right": {
+    "feature": "flights",
+    "threshold": 8.5,
+    "left": {
+     "days": {
+      "Istanbul": 1,
+      "Leoben": 1,
+      "Manisa": 0,
+      "Stockholm": 7
+     }
+    },
+    "right": {
+     "days": {
+      "Istanbul": 3,
+      "Leoben": 2,
+      "Manisa": 0,
+      "Stockholm": 3
+     }
+    }
+   }
+  }
+ }
+}

@@ -183,6 +183,7 @@ src/
   explore_bins.py        Finding 3 (chi-square tests)
   test_steps_spending.py Finding 4 (Spearman, regression)
   ml_models.py           machine learning
+  export_tree.py         exports the decision tree for the site game (docs/city_tree.json)
   make_figures.py        all figures
 ```
 

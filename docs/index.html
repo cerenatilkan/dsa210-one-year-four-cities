@@ -59,6 +59,28 @@ header { padding-block: 64px 40px; display: grid; gap: 18px; }
 .city .num { font: 600 1.4rem var(--display); font-variant-numeric: tabular-nums; }
 .city p { font-size: 0.9rem; }
 
+/* widget */
+.game { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 680px) { .game { grid-template-columns: 1fr; padding: 18px; } }
+.controls { display: grid; gap: 18px; align-content: start; }
+.field { display: grid; gap: 6px; }
+.field label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.95rem; }
+.field output { font: 500 0.95rem var(--mono); font-variant-numeric: tabular-nums; color: var(--fg); }
+input[type=range] { width: 100%; accent-color: var(--fg); }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.presets button { font: 500 0.85rem var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--fg); padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.presets button:hover { border-color: var(--fg2); }
+.presets button:focus-visible, input:focus-visible { outline: 2px solid var(--ist); outline-offset: 2px; }
+.answer { display: grid; gap: 14px; align-content: start; }
+.guess { font: 700 2.4rem/1 var(--display); color: var(--c, var(--fg)); }
+.why { font-size: 0.9rem; }
+.bars { display: grid; gap: 8px; }
+.bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 42px; align-items: center; gap: 10px; font-size: 0.88rem; }
+.bar .track { height: 10px; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--c); border-radius: 0 4px 4px 0; transition: width .25s; }
+.bar span:last-child { font: 500 0.8rem var(--mono); text-align: right; color: var(--fg2); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .bar .fill { transition: none; } }
+
 /* figures */
 figure { margin: 0; display: grid; gap: 10px; }
 figure img { border-radius: 10px; border: 1px solid var(--line); background: #fcfcfb; display: block; }
@@ -106,6 +128,36 @@ footer { padding-block: 40px 64px; border-top: 1px solid var(--line); color: var
   </section>
 
   <section>
+    <span class="eyebrow">Try it</span>
+    <h2>Which city am I in?</h2>
+    <p>Describe a day. A decision tree trained on 364 days of my own year guesses which city that day came from. It only looks at how far I walked and how many flights of stairs I climbed. On days it never saw, it is right <span id="acc">65%</span> of the time (always guessing Istanbul would be right 44%).</p>
+    <div class="game">
+      <div class="controls">
+        <div class="field">
+          <label for="steps">Steps <output id="stepsOut" for="steps"></output></label>
+          <input id="steps" type="range" min="0" max="25000" step="250" value="6000">
+        </div>
+        <div class="field">
+          <label for="flights">Flights of stairs climbed <output id="flightsOut" for="flights"></output></label>
+          <input id="flights" type="range" min="0" max="30" step="1" value="11">
+        </div>
+        <div class="presets" role="group" aria-label="Example days">
+          <button type="button" data-s="1200" data-f="1">Lazy day at home</button>
+          <button type="button" data-s="5800" data-f="14">Campus day</button>
+          <button type="button" data-s="12000" data-f="4">Long walk to the office</button>
+          <button type="button" data-s="6000" data-f="2">Flat little town</button>
+        </div>
+      </div>
+      <div class="answer" aria-live="polite">
+        <span class="eyebrow">My guess</span>
+        <div class="guess" id="guess">Istanbul</div>
+        <p class="why" id="why"></p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
     <span class="eyebrow">Finding 1</span>
     <h2>The city changes how much I walk</h2>
     <figure><img src="figures/01_steps_by_city.png" alt="Daily steps by city: Stockholm median 7,509, Leoben 5,834, Istanbul 5,790, Manisa 1,671">
@@ -118,7 +170,7 @@ footer { padding-block: 40px 64px; border-top: 1px solid var(--line); color: var
     <span class="eyebrow">Finding 2</span>
     <h2>Stairs give the city away</h2>
     <figure><img src="figures/05_flights_by_city.png" alt="Median flights climbed per day: Istanbul 11, Stockholm 4, Leoben 2, Manisa 1">
-      <figcaption>Istanbul days mean a hilly campus. This one feature does most of the work when a model guesses the city from a single day.</figcaption></figure>
+      <figcaption>Istanbul days mean a hilly campus. This one feature does most of the work in the guessing game above.</figcaption></figure>
   </section>
 
   <section>
@@ -155,5 +207,39 @@ footer { padding-block: 40px 64px; border-top: 1px solid var(--line); color: var
   <footer>DSA210 Fall 2026 term project · all data is my own · <a href="https://github.com/cerenatilkan/dsa210-one-year-four-cities">code and full report on GitHub</a></footer>
 </div>
 
+<script>
+// "Which city am I in?" - runs the decision tree exported by src/export_tree.py (city_tree.json)
+const VAR = { Istanbul: "--ist", Leoben: "--leo", Manisa: "--man", Stockholm: "--sto" };
+const $ = id => document.getElementById(id);
+let M = null;
+function leaf(node, x) {
+  while (!node.days) node = x[node.feature] <= node.threshold ? node.left : node.right;
+  return node.days;
+}
+function render() {
+  const s = +$("steps").value, f = +$("flights").value;
+  $("stepsOut").textContent = s.toLocaleString("en-US");
+  $("flightsOut").textContent = f;
+  if (!M) return;
+  const km = s * M.km_per_step;
+  const days = leaf(M.tree, { distance_km: km, flights: f });
+  const n = M.classes.reduce((a, c) => a + days[c], 0);
+  const city = M.classes.reduce((a, c) => days[c] > days[a] ? c : a);
+  const g = $("guess"); g.textContent = city; g.style.setProperty("--c", `var(${VAR[city]})`);
+  $("why").textContent = `${km.toFixed(1)} km and ${f} flight${f === 1 ? "" : "s"} of stairs. Of the ${n} days in my year that looked like this, ${days[city]} were in ${city}.`;
+  $("bars").innerHTML = M.classes.map(c => {
+    const p = Math.round(days[c] / n * 100);
+    return `<div class="bar" style="--c:var(${VAR[c]})"><span>${c}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${p}%</span></div>`;
+  }).join("");
+}
+["steps", "flights"].forEach(id => $(id).addEventListener("input", render));
+document.querySelectorAll(".presets button").forEach(b => b.addEventListener("click", () => {
+  $("steps").value = b.dataset.s; $("flights").value = b.dataset.f; render();
+}));
+render();
+fetch("city_tree.json").then(r => r.json()).then(m => {
+  M = m; $("acc").textContent = Math.round(m.cv_accuracy * 100) + "%"; render();
+}).catch(() => { $("why").textContent = "The model could not be loaded. Open the page from the website, not as a local file."; });
+</script>
 </body>
 </html>
