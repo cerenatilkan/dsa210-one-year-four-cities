@@ -52,9 +52,9 @@ header { padding-block: 64px 40px; display: grid; gap: 18px; }
 
 /* city cards */
 .cities { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-.city { border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: grid; }
-.photo { aspect-ratio: 2 / 1; max-width: 100%; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, var(--surface)) 0 10px, color-mix(in srgb, var(--c) 12%, var(--surface)) 10px 20px); display: grid; place-items: center; font: 500 0.72rem var(--mono); color: var(--fg2); letter-spacing: 0.06em; }
-.city .body { padding: 14px 16px 16px; display: grid; gap: 4px; border-top: 4px solid var(--c); }
+.city { border-radius: 10px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; }
+.photo { aspect-ratio: 2 / 1; width: 100%; height: auto; object-fit: cover; display: block; max-width: 100%; background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, var(--surface)) 0 10px, color-mix(in srgb, var(--c) 12%, var(--surface)) 10px 20px); display: grid; place-items: center; font: 500 0.72rem var(--mono); color: var(--fg2); letter-spacing: 0.06em; }
+.city .body { padding: 14px 16px 16px; display: grid; gap: 4px; align-content: start; border-top: 4px solid var(--c); }
 .city .when { font: 500 0.75rem var(--mono); color: var(--muted); }
 .city .num { font: 600 1.4rem var(--display); font-variant-numeric: tabular-nums; }
 .city p { font-size: 0.9rem; }
@@ -186,10 +186,10 @@ footer { padding-block: 40px 64px; border-top: 1px solid var(--line); color: var
     <span class="eyebrow">The four cities</span>
     <h2>Where the days happened</h2>
     <div class="cities">
-      <div class="city" style="--c:var(--ist)"><div class="photo">PHOTO</div><div class="body"><span class="when">Oct–Jan · Sep–Nov</span><h3>Istanbul</h3><span class="num">5,790 steps</span><p>University days, 11 floors a day.</p></div></div>
-      <div class="city" style="--c:var(--leo)"><div class="photo">PHOTO</div><div class="body"><span class="when">Feb–Jun</span><h3>Leoben</h3><span class="num">5,834 steps</span><p>Small Austrian town, weekends away.</p></div></div>
-      <div class="city" style="--c:var(--sto)"><div class="photo">PHOTO</div><div class="body"><span class="when">Jul–Sep</span><h3>Stockholm</h3><span class="num">7,509 steps</span><p>Internship summer, the most active city.</p></div></div>
-      <div class="city" style="--c:var(--man)"><div class="photo">PHOTO</div><div class="body"><span class="when">Jan–Feb · Jun · Sep</span><h3>Manisa</h3><span class="num">1,671 steps</span><p>Family home. My family paid, I rested.</p></div></div>
+      <div class="city" style="--c:var(--ist)"><img class="photo" src="photos/istanbul.jpg" alt="Sabancı University tower at sunset, framed by autumn trees" width="960" height="480" loading="lazy"><div class="body"><span class="when">Oct–Jan · Sep–Nov</span><h3>Istanbul</h3><span class="num">5,790 steps</span><p>University days, 11 floors a day.</p></div></div>
+      <div class="city" style="--c:var(--leo)"><img class="photo" src="photos/leoben.jpg" alt="Snow-covered trees along the Mur river in Leoben" width="960" height="480" loading="lazy"><div class="body"><span class="when">Feb–Jun</span><h3>Leoben</h3><span class="num">5,834 steps</span><p>Erasmus semester in a small Austrian town, weekends away.</p></div></div>
+      <div class="city" style="--c:var(--sto)"><img class="photo" src="photos/stockholm.jpg" alt="Red-brick KTH campus courtyard in Stockholm under a blue sky" width="960" height="480" loading="lazy"><div class="body"><span class="when">Jul–Sep</span><h3>Stockholm</h3><span class="num">7,509 steps</span><p>Internship summer, the most active city.</p></div></div>
+      <div class="city" style="--c:var(--man)"><img class="photo" src="photos/manisa.jpg" alt="My cat asleep, hugging my arm at the family home in Manisa" width="960" height="480" loading="lazy"><div class="body"><span class="when">Jan–Feb · Jun · Sep</span><h3>Manisa</h3><span class="num">1,671 steps</span><p>Family home. Living costs mostly covered by my family; most of the time spent indoors.</p></div></div>
     </div>
   </section>
 

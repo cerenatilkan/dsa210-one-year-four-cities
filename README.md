@@ -1,6 +1,6 @@
 # One year, four cities, one me
 
-Between October 2025 and November 2026 I lived in four places: **Istanbul → Manisa → Leoben (Austria) →
+Between October 2025 and November 2026 I lived in four places: **Istanbul → Manisa → Leoben (Austria, Erasmus semester) →
 Stockholm (Sweden) → Manisa → Istanbul**. The person stayed the same, the city changed. This project uses
 that as a **natural experiment**, with my own phone step counter and my own bank statements as data.
 
