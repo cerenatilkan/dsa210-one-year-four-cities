@@ -190,12 +190,12 @@ def parse_wise(path):
 
 # ---------------------------------------------------------------- manual notes
 def parse_manual_prague(path):
-    """Prague trip 13-15 Mar 2026 was paid with my father's card / cash, so no
+    """Prague trip 13-15 Mar 2026 was paid with a supplementary card (no statement available) / cash, so no
     bank has it. I had written every expense in my phone notes (CZK)."""
     m = pd.read_csv(path)
     return pd.DataFrame(dict(source="manual_notes", date=pd.to_datetime(m.date).dt.date, time="",
                              time_tz="", amount=-m.amount_czk.astype(float), currency="CZK",
-                             txn_type="manual", merchant_raw=m["item"], description="phone notes (father's card / cash)",
+                             txn_type="manual", merchant_raw=m["item"], description="phone notes (supplementary card / cash)",
                              posted_date=pd.to_datetime(m.date).dt.date, ref="notes", category_hint=m.category_hint))
 
 

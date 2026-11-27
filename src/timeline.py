@@ -31,7 +31,7 @@ SEGMENTS = [
         "airport duty free 16 Feb 07:53 (TR time); first TEB EUR swipes 16 Feb afternoon"),
     seg("2026-02-17", "2026-03-12", "Leoben", "AT", "Leoben", "base", "high", "TEB EUR card daily"),
     seg("2026-03-13", "2026-03-15", "Prague", "CZ", "Leoben", "trip", "high",
-        "confirmed; paid with father's card/cash -> spending from my phone notes (manual_notes)"),
+        "confirmed; paid with supplementary card/cash -> spending from my phone notes (manual_notes)"),
     seg("2026-03-16", "2026-05-11", "Leoben", "AT", "Leoben", "base", "high", "TEB EUR card daily"),
     seg("2026-05-12", "2026-05-12", "Leoben->Istanbul", "TR", "Leoben", "travel", "high",
         "confirmed Istanbul 12-18 May; TEB EUR swipes until 17:37 -> evening flight"),

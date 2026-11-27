@@ -26,7 +26,7 @@ that as a **natural experiment**, with my own phone step counter and my own bank
 | TEB EUR account | Feb–Aug 2026 | card purchases in Austria, Helsinki/Tallinn | **no merchant names**, only amount + time |
 | TEB TRY account | May–Sep 2026 | Budapest trip | merchant names truncated |
 | Wise SEK / EUR / TRY | Jul–Oct 2026 | card purchases in Stockholm, rent | merchant name + city |
-| Phone notes | 13–15 Mar 2026 | Prague trip, paid with my father's card / cash | entered by hand, `data/raw/manual/prague_notes.csv` |
+| Phone notes | 13–15 Mar 2026 | Prague trip, paid with a supplementary card / cash (no statement available) | entered by hand, `data/raw/manual/prague_notes.csv` |
 | Open-Meteo archive | Oct 2025–Nov 2026 | daily temperature, rain, sunshine, daylight for the 4 cities | only used to control for weather |
 | ECB reference rates | 2025–2026 | EUR/TRY, EUR/SEK, EUR/CZK, EUR/HUF | currency conversion |
 
@@ -132,7 +132,7 @@ weekday, to label Leoben purchases. It scored 0.67, the same as always guessing 
    but it cannot fully separate "Stockholm" from "summer".
 2. **Price level.** Bigger purchases in Stockholm partly reflect Swedish prices, not more consumption.
    Comparisons use EUR at the daily ECB rate, not purchasing power.
-3. **Cash** is not in any data. Prague was paid with my father's card / cash and entered from phone notes.
+3. **Cash** is not in any data. Prague was paid with a supplementary card (no statement available) and cash, so it was entered from phone notes.
 4. **Housing cannot be compared.** Most dorm rent in Leoben and Stockholm was paid directly by my father,
    so rent is excluded from everyday spending.
 5. **Manisa = family home.** My family paid there (and on visits to Turkey), so these days
