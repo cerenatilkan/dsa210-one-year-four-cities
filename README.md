@@ -187,7 +187,7 @@ src/
   make_figures.py        all figures
 ```
 
-**How to run** (Python 3.11+):
+**How to run** (tested with Python 3.13, pandas 3.0, scikit-learn 1.9):
 ```
 pip install -r requirements.txt
 python src/extract_health.py "path/to/export.xml"   # needs my Health export

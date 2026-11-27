@@ -104,6 +104,7 @@ def model_b():
     leo = t[t.base == "Leoben"].copy()
     leo["predicted_category"] = tree.predict(leo[feats])
     leo["confidence"] = tree.predict_proba(leo[feats]).max(axis=1).round(2)
+    leo["local_hour"] = leo.local_hour.round(2)  # keep the file identical across library versions
     leo[["txn_id", "date", "local_hour", "spend_eur", "predicted_category", "confidence"]].to_csv(
         os.path.join(OUT, "leoben_predicted_categories.csv"), index=False)
     share = leo.groupby("predicted_category").spend_eur.sum() / leo.spend_eur.sum() * 100

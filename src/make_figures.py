@@ -43,8 +43,13 @@ def title(ax, main, sub):
     ax.text(0, 1.025, sub, transform=ax.transAxes, color=INK2, fontsize=10, va="bottom")
 
 
+DOCS = os.path.join(HERE, "..", "docs", "figures")  # the website serves its own copy
+os.makedirs(DOCS, exist_ok=True)
+
+
 def save(fig, name):
     fig.savefig(os.path.join(OUT, name), dpi=200, bbox_inches="tight")
+    fig.savefig(os.path.join(DOCS, name), dpi=200, bbox_inches="tight")
     plt.close(fig)
     print("saved figures/" + name)
 
