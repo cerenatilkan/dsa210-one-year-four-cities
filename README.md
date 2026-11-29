@@ -208,3 +208,7 @@ python test_steps_spending.py
 python ml_models.py
 python make_figures.py
 ```
+
+## AI usage
+
+I used Claude (Anthropic) through Claude Code as an assistant throughout this project; commits it helped with are marked `Co-Authored-By: Claude`. It wrote most of the code, figures and site and helped explain the results. The topic, all of the data and the project decisions are my own.
